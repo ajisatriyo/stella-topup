@@ -8,4 +8,4 @@ directory = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "stella"
-database_id = "ISI_DATABASE_ID"
+database_id = "b56de1fa-1def-4841-a0f4-99b36cdbafc9"
