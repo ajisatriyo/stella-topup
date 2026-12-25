@@ -83,6 +83,13 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (pathname === '/') return home();
+    if (pathname === '/api/gift' && req.method === 'POST') {
+      const q = new URL(req.url).searchParams;
+      const price = { mawar: 10000, hati: 100000, mahkota: 1000000 }[q.get('gift')];
+      if (!price) return json({ error: 'Gift tidak ada' }, 400);
+      const u = await env.DB.prepare('UPDATE users SET coins=coins-?1 WHERE id=?2 AND coins>=?1 RETURNING coins').bind(price, q.get('id')).first();
+      return u ? json(u) : json({ error: 'Koin tidak cukup' }, 402);
+    }
     if (pathname === '/api/koin') {
       const u = await env.DB.prepare('SELECT coins FROM users WHERE id=?').bind(new URL(req.url).searchParams.get('id')).first();
       return json({ coins: u?.coins ?? 0 });
