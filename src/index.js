@@ -83,6 +83,7 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (pathname === '/') return home();
+if (pathname === '/api/order') return json({ error: 'Top up ditutup sementara' }, 503); // TUTUP
     if (pathname === '/api/gift' && req.method === 'POST') {
       const q = new URL(req.url).searchParams;
       const price = { mawar: 10000, hati: 100000, mahkota: 1000000 }[q.get('gift')];
