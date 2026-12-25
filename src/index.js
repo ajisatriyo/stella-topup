@@ -83,6 +83,10 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (pathname === '/') return home();
+    if (pathname === '/api/koin') {
+      const u = await env.DB.prepare('SELECT coins FROM users WHERE id=?').bind(new URL(req.url).searchParams.get('id')).first();
+      return json({ coins: u?.coins ?? 0 });
+    }
     if (pathname === '/admin') return admin();
     if (pathname === '/api/order' && req.method === 'POST') return order(req, env);
     if (pathname.startsWith('/api/admin/')) {
